@@ -252,14 +252,7 @@ export default function Contact() {
                   </a>
                 </li>
                 <li className="btn btn-link btn-link-external">
-                  <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" className="btn-click magnetic" data-strength="20" data-strength-text="10">
-                    <span className="btn-text">
-                      <span className="btn-text-inner">Twitter</span>
-                    </span>
-                  </a>
-                </li>
-                <li className="btn btn-link btn-link-external">
-                  <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" className="btn-click magnetic" data-strength="20" data-strength-text="10">
+                  <a href="https://www.instagram.com/harsh_.pathak/" target="_blank" rel="noopener noreferrer" className="btn-click magnetic" data-strength="20" data-strength-text="10">
                     <span className="btn-text">
                       <span className="btn-text-inner">Instagram</span>
                     </span>
@@ -302,14 +295,7 @@ export default function Contact() {
                     </a>
                   </li>
                   <li className="btn btn-link btn-link-external">
-                    <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" className="btn-click magnetic" data-strength="20" data-strength-text="10">
-                      <span className="btn-text">
-                        <span className="btn-text-inner">Twitter</span>
-                      </span>
-                    </a>
-                  </li>
-                  <li className="btn btn-link btn-link-external">
-                    <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" className="btn-click magnetic" data-strength="20" data-strength-text="10">
+                    <a href="https://www.instagram.com/harsh_.pathak/" target="_blank" rel="noopener noreferrer" className="btn-click magnetic" data-strength="20" data-strength-text="10">
                       <span className="btn-text">
                         <span className="btn-text-inner">Instagram</span>
                       </span>

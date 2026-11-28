@@ -38,9 +38,9 @@ export default function Home() {
                 className="overlay overlay-image"
                 style={{
                   backgroundImage: 'url(/assets/hero-cutout.png)',
-                  backgroundPosition: '55% bottom',
+                  backgroundPosition: '50% bottom',
                   backgroundRepeat: 'no-repeat',
-                  backgroundSize: 'cover'
+                  backgroundSize: 'auto 82%'
                 }}
               ></div>
             </div>
@@ -157,26 +157,26 @@ export default function Home() {
                 <h2 className="reveal">Skills <span className="animate-dot">.</span><span className="animate-dot">.</span><span className="animate-dot">.</span></h2>
               </div>
             </div>
-            <div className="row">
-              <div className="flex-col reveal">
+            <div className="row skills-grid">
+              <div className="flex-col reveal skill-card" style={{ animationDelay: '0s' }}>
                 <h5>01</h5>
                 <div className="stripe"></div>
                 <h4>Languages</h4>
                 <p>Python, C++, SQL, JavaScript, TypeScript, HTML5, CSS3</p>
               </div>
-              <div className="flex-col reveal">
+              <div className="flex-col reveal skill-card" style={{ animationDelay: '0.15s' }}>
                 <h5>02</h5>
                 <div className="stripe"></div>
                 <h4>Frontend</h4>
                 <p>React.js, Next.js, Tailwind CSS, responsive interfaces with live previews and clean, simple user flows.</p>
               </div>
-              <div className="flex-col reveal">
+              <div className="flex-col reveal skill-card" style={{ animationDelay: '0.3s' }}>
                 <h5>03</h5>
                 <div className="stripe"></div>
                 <h4>Backend &amp; AI</h4>
                 <p>Node.js, Express, FastAPI, REST APIs, PyTorch, TensorFlow, CNNs, Vision Transformers, RAG, LangChain, Gemini API</p>
               </div>
-              <div className="flex-col reveal">
+              <div className="flex-col reveal skill-card" style={{ animationDelay: '0.45s' }}>
                 <h5>04</h5>
                 <div className="stripe"></div>
                 <h4>Tools &amp; Platforms</h4>

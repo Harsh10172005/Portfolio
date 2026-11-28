@@ -1871,8 +1871,9 @@ input[type=radio] {
    position: relative;
    display: inline-flex;
    border-radius: 50%;
-   background: url(/assets/avatar.jpg) center center no-repeat;
-   background-size: cover;
+   background: url(/assets/hero-cutout.png) 50% 24% no-repeat;
+   background-size: 225%;
+   background-color: #2b2e33;
    width: clamp(4.5em, 6.5vw, 8em);
    height: clamp(4.5em, 6.5vw, 8em);
 }
@@ -6698,4 +6699,76 @@ html.js .work-tiles ul li.visible:nth-child(4) { animation-delay: .24s; }
    .home-header .hero-scale {
       transition: none;
    }
+}
+
+/* ------------------------- Harsh fixes (2026-11-28) ------------------------- */
+
+/* Skills: four even columns, smooth staggered glide-in (via .reveal delays
+   set in Home.jsx), number + title lift on hover */
+.skills-grid {
+   display: grid !important;
+   grid-template-columns: repeat(4, 1fr);
+   gap: 2.5em;
+}
+.skills-grid .skill-card {
+   width: auto !important;
+   padding-left: 0 !important;
+   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.skills-grid .skill-card h4 {
+   white-space: normal;
+}
+.skills-grid .skill-card h5 {
+   font-size: 1.05em;
+   letter-spacing: 0.08em;
+   opacity: 0.55;
+   transition: opacity 0.4s ease, color 0.4s ease;
+}
+.skills-grid .skill-card .stripe {
+   transform-origin: left center;
+   transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s ease;
+}
+.skills-grid .skill-card:hover {
+   transform: translateY(-0.45em);
+}
+.skills-grid .skill-card:hover h5 {
+   opacity: 1;
+   color: #455CE9;
+}
+.skills-grid .skill-card:hover .stripe {
+   transform: scaleX(1.06);
+   background-color: #455CE9;
+}
+@media screen and (max-width: 1024px) {
+   .skills-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media screen and (max-width: 560px) {
+   .skills-grid { grid-template-columns: 1fr; }
+}
+
+/* Project names in list rows: centered, never clipped */
+.work-items li a.row .flex-col:first-child {
+   text-align: center;
+}
+.work-items li a.row .flex-col:first-child h4 {
+   font-size: clamp(1.9em, 4.2vw, 3.6em);
+   line-height: 1.15;
+   white-space: normal;
+   overflow: visible;
+}
+/* Project names under the home tiles: centered */
+.work-tiles .single-tile .tile-text,
+.work-tiles .single-tile h4,
+.work-tiles .single-tile p {
+   text-align: center;
+   width: 100%;
+}
+
+/* About page portrait: the template had this image hidden (height 0).
+   Show Harsh's portrait next to Education & Background. */
+.about-awwwards .single-image::before {
+   padding-top: 130%;
+}
+.about-awwwards .single-image .overlay {
+   display: block;
 }
