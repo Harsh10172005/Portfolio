@@ -69,7 +69,7 @@ export default function Work() {
                     <div className="btn-fill"></div>
                     <span className="btn-text">
                       <span className="btn-text-inner change">
-                        Design<div className="count-nr">2</div>
+                        Design<div className="count-nr">1</div>
                       </span>
                     </span>
                   </div>
@@ -82,7 +82,7 @@ export default function Work() {
                     <div className="btn-fill"></div>
                     <span className="btn-text">
                       <span className="btn-text-inner change">
-                        Development<div className="count-nr">4</div>
+                        Development<div className="count-nr">3</div>
                       </span>
                     </span>
                   </div>
@@ -241,7 +241,7 @@ export default function Work() {
                   <div className="btn-fill"></div>
                   <span className="btn-text">
                     <span className="btn-text-inner change">
-                      Archive<div className="count-nr">10</div>
+                      Archive
                     </span>
                   </span>
                 </a>
