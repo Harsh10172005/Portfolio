@@ -28,13 +28,9 @@ export default function Contact() {
       : `https://formspree.io/f/${rawFormspree}`;
     const web3formsKey = import.meta.env.VITE_WEB3FORMS_KEY ? import.meta.env.VITE_WEB3FORMS_KEY.trim() : '';
 
-    // If neither form service is configured, do NOT submit anywhere —
-    // point the visitor at Harsh's email instead.
-    if (!web3formsKey && !rawFormspree) {
-      setStatus('error');
-      setFeedback('Contact form is not connected yet — please email directly at hp238413@gmail.com.');
-      return;
-    }
+    // Default delivery (no key configured): FormSubmit AJAX — messages go
+    // straight to Harsh's inbox at hp238413@gmail.com, no account needed.
+    // Web3Forms / Formspree are used instead only if their env keys are set.
 
     setStatus('submitting');
     setFeedback('');
@@ -63,7 +59,7 @@ export default function Contact() {
         } else {
           throw new Error(data.message || 'Failed to send message. Please try again.');
         }
-      } else {
+      } else if (rawFormspree) {
         // Submit via Formspree (Harsh's own form ID, from VITE_FORMSPREE_ID)
         const payload = {
           name: formData.get('name'),
@@ -93,6 +89,40 @@ export default function Contact() {
         } else {
           const data = await res.json().catch(() => ({}));
           throw new Error(data.error || 'Failed to send message. Please try again.');
+        }
+      } else {
+        // Submit via FormSubmit AJAX — delivers straight to Harsh's Gmail.
+        const payload = {
+          name: formData.get('name'),
+          email: formData.get('email'),
+          company: formData.get('company'),
+          service: formData.get('service'),
+          message: formData.get('message'),
+          _subject: `New Portfolio Inquiry from ${formData.get('name') || 'Visitor'}`,
+          _template: 'table',
+          _captcha: 'false',
+        };
+
+        const res = await fetch('https://formsubmit.co/ajax/hp238413@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(payload),
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && String(data.success) === 'true') {
+          setStatus('success');
+          setFeedback("Thank You");
+          form.reset();
+          setTimeout(() => {
+            setStatus('idle');
+            setFeedback('');
+          }, 5000);
+        } else {
+          throw new Error(data.message || 'Failed to send message. Please try again.');
         }
       }
     } catch (err) {
