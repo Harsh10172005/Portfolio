@@ -66,7 +66,7 @@ export default function About() {
                 <div
                   className="overlay overlay-image"
                   style={{
-                    backgroundImage: 'url(/assets/about-portrait.jpg)',
+                    backgroundImage: 'url(/assets/avatar-placeholder.svg)',
                     backgroundPosition: 'center center',
                     backgroundRepeat: 'no-repeat',
                     backgroundSize: 'cover'
@@ -117,7 +117,7 @@ export default function About() {
                 <div
                   className="overlay overlay-image"
                   style={{
-                    backgroundImage: 'url(/assets/avatar.jpg)',
+                    backgroundImage: 'url(/assets/avatar-placeholder.svg)',
                     backgroundPosition: 'center center',
                     backgroundRepeat: 'no-repeat',
                     backgroundSize: 'cover'
@@ -129,17 +129,17 @@ export default function About() {
             <div className="flex-col">
               <div className="awwwards-badge"></div>
               <h2>Education &amp;<br />Background</h2>
-              <p>I am an AI and Machine Learning Engineer based in Dubai, UAE, dedicated to building production-ready machine learning pipelines, fine-tuned LLM workflows, and intelligent software systems.</p>
+              <p>I am a 3rd-year B.Tech AIML undergraduate at GGSIPU, New Delhi, and a Research Intern at ADGIPS — I co-authored a paper on CNN vs Vision Transformers for deepfake detection and build production AI products like Caption AI and ArogyaCare.</p>
               <div className="about-credentials">
                 <div className="credential-item">
                   <h5>Degree</h5>
-                  <h4>B.Tech in Computer Science</h4>
-                  <p>Global Group of Institutes, Amritsar (2023 — 2027)</p>
+                  <h4>B.Tech – Artificial Intelligence &amp; Machine Learning</h4>
+                  <p>GGSIPU, New Delhi (2024 — 2028) · CGPA 9.48</p>
                 </div>
                 <div className="credential-item">
                   <h5>Foundation</h5>
-                  <h4>Intermediate, PCM</h4>
-                  <p>Gopeshwar College, Hathua (2021 — 2023)</p>
+                  <h4>Senior Secondary, PCM – 86%</h4>
+                  <p>CBSE – RPVV Raj Niwas Marg, New Delhi (2022 — 2023)</p>
                 </div>
                 <div className="credential-item">
                   <h5>Core Competencies</h5>
@@ -149,9 +149,9 @@ export default function About() {
                     <span>TensorFlow</span>
                     <span>LangChain</span>
                     <span>FastAPI</span>
-                    <span>AWS</span>
+                    <span>Next.js</span>
                     <span>Docker</span>
-                    <span>Linux</span>
+                    <span>React</span>
                   </div>
                 </div>
               </div>

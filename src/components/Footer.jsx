@@ -65,18 +65,18 @@ export default function Footer() {
             <div className="row">
               <div className="flex-col">
                 <div className="btn btn-normal">
-                  <a href="mailto:aadarshrai1801@gmail.com" className="btn-click magnetic" data-strength="25" data-strength-text="15">
+                  <a href="mailto:hp238413@gmail.com" className="btn-click magnetic" data-strength="25" data-strength-text="15">
                     <div className="btn-fill"></div>
                     <span className="btn-text">
-                      <span className="btn-text-inner change">aadarshrai1801@gmail.com</span>
+                      <span className="btn-text-inner change">hp238413@gmail.com</span>
                     </span>
                   </a>
                 </div>
                 <div className="btn btn-normal">
-                  <a href="tel:+918434501384" className="btn-click magnetic" data-strength="25" data-strength-text="15">
+                  <a href="tel:+919142867164" className="btn-click magnetic" data-strength="25" data-strength-text="15">
                     <div className="btn-fill"></div>
                     <span className="btn-text">
-                      <span className="btn-text-inner change">+91 8434501384</span>
+                      <span className="btn-text-inner change">+91 9142867164</span>
                     </span>
                   </a>
                 </div>
@@ -92,7 +92,7 @@ export default function Footer() {
                 </div>
                 <div className="time">
                   <h5>Local time</h5>
-                  <p><span id="timeSpan">--:-- GST</span></p>
+                  <p><span id="timeSpan">--:-- IST</span></p>
                 </div>
               </div>
               <div className="flex-col">
@@ -101,7 +101,7 @@ export default function Footer() {
                   <ul>
                     <li className="btn btn-link btn-link-external">
                       <a
-                        href="https://www.linkedin.com/in/aadarshrai1801/"
+                        href="https://www.linkedin.com/in/harsh-pathak-6a78a4320/"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-click magnetic"
@@ -115,7 +115,7 @@ export default function Footer() {
                     </li>
                     <li className="btn btn-link btn-link-external">
                       <a
-                        href="https://github.com/Aadarshrai1801"
+                        href="https://github.com/Harsh10172005"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-click magnetic"
@@ -129,7 +129,7 @@ export default function Footer() {
                     </li>
                     <li className="btn btn-link btn-link-external">
                       <a
-                        href="mailto:aadarshrai1801@gmail.com"
+                        href="mailto:hp238413@gmail.com"
                         className="btn-click magnetic"
                         data-strength="20"
                         data-strength-text="10"

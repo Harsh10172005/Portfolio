@@ -67,7 +67,7 @@ export function usePortfolioEffects() {
       });
     }, 150);
 
-    // 2. Dubai GST local time
+    // 2. New Delhi IST local time
     const timeSpan = document.getElementById('timeSpan');
     let timerInterval = null;
     if (timeSpan) {
@@ -77,10 +77,10 @@ export function usePortfolioEffects() {
             hour: '2-digit',
             minute: '2-digit',
             hour12: true,
-            timeZone: 'Asia/Dubai'
-          }).format(new Date()).toLowerCase() + ' GST';
+            timeZone: 'Asia/New Delhi'
+          }).format(new Date()).toLowerCase() + ' IST';
         } catch (e) {
-          timeSpan.textContent = new Date().toLocaleTimeString() + ' GST';
+          timeSpan.textContent = new Date().toLocaleTimeString() + ' IST';
         }
       };
       updateTime();

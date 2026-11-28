@@ -43,67 +43,42 @@ export default function Navbar({ onToggleMenu }) {
                 <div className="credit"><span>©</span></div>
                 <div className="cbd">
                   <span className="code-by">Code by </span>
-                  <span className="author">Aadarsh</span>
-                  <span className="author-last"> Rai</span>
+                  <span className="author">Harsh</span>
+                  <span className="author-last"> Pathak</span>
                 </div>
               </span>
             </a>
           </div>
         </div>
         <ul className="links-wrap">
-          <li className={`btn btn-link ${isWork ? 'active' : ''}`}>
-            <a
-              href="/work"
-              onClick={(e) => {
-                e.preventDefault();
-                navigateTo('/work', 'Work');
-              }}
-              className="btn-click magnetic"
-              data-strength="20"
-              data-strength-text="10"
-            >
-              <span className="btn-text">
-                <span className="btn-text-inner">Work</span>
-              </span>
+          <li className={`btn btn-link ${path === '/' || path === '/index.html' ? 'active' : ''}`}>
+            <a href="/" onClick={(e) => { e.preventDefault(); navigateTo('/', 'Home'); }} className="btn-click magnetic" data-strength="20" data-strength-text="10">
+              <span className="btn-text"><span className="btn-text-inner">Home</span></span>
             </a>
           </li>
           <li className={`btn btn-link ${isAbout ? 'active' : ''}`}>
-            <a
-              href="/about"
-              onClick={(e) => {
-                e.preventDefault();
-                navigateTo('/about', 'About');
-              }}
-              className="btn-click magnetic"
-              data-strength="20"
-              data-strength-text="10"
-            >
-              <span className="btn-text">
-                <span className="btn-text-inner">About</span>
-              </span>
+            <a href="/about" onClick={(e) => { e.preventDefault(); navigateTo('/about', 'About'); }} className="btn-click magnetic" data-strength="20" data-strength-text="10">
+              <span className="btn-text"><span className="btn-text-inner">About</span></span>
+            </a>
+          </li>
+          <li className={`btn btn-link ${isWork ? 'active' : ''}`}>
+            <a href="/work" onClick={(e) => { e.preventDefault(); navigateTo('/work', 'Projects'); }} className="btn-click magnetic" data-strength="20" data-strength-text="10">
+              <span className="btn-text"><span className="btn-text-inner">Projects</span></span>
             </a>
           </li>
           <li className={`btn btn-link ${isContact ? 'active' : ''}`}>
-            <a
-              href="/contact"
-              onClick={(e) => {
-                e.preventDefault();
-                navigateTo('/contact', 'Contact');
-              }}
-              className="btn-click magnetic"
-              data-strength="20"
-              data-strength-text="10"
-            >
-              <span className="btn-text">
-                <span className="btn-text-inner">Contact</span>
-              </span>
+            <a href="/contact" onClick={(e) => { e.preventDefault(); navigateTo('/contact', 'Contact'); }} className="btn-click magnetic" data-strength="20" data-strength-text="10">
+              <span className="btn-text"><span className="btn-text-inner">Contact</span></span>
+            </a>
+          </li>
+          <li className="btn btn-link">
+            <a href="/Harsh_Pathak_Resume.pdf" target="_blank" rel="noopener noreferrer" className="btn-click magnetic" data-strength="20" data-strength-text="10">
+              <span className="btn-text"><span className="btn-text-inner">Resume</span></span>
             </a>
           </li>
           <li className="btn btn-link btn-menu" onClick={onToggleMenu}>
             <div className="btn-click magnetic" data-strength="20" data-strength-text="10">
-              <div className="btn-text">
-                <span className="btn-text-inner">Menu</span>
-              </div>
+              <div className="btn-text"><span className="btn-text-inner">Menu</span></div>
             </div>
           </li>
         </ul>

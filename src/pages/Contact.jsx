@@ -19,11 +19,22 @@ export default function Contact() {
       return;
     }
 
-    const rawFormspree = (import.meta.env.VITE_FORMSPREE_ID || 'xvkojkrj').trim();
+    // No hardcoded Formspree default: the template's ID belonged
+    // to the original author, not Harsh. Harsh's own ID goes in VITE_FORMSPREE_ID
+    // (see .env.example — free Formspree form on hp238413@gmail.com).
+    const rawFormspree = (import.meta.env.VITE_FORMSPREE_ID || '').trim();
     const formspreeEndpoint = rawFormspree.startsWith('http')
       ? rawFormspree
       : `https://formspree.io/f/${rawFormspree}`;
     const web3formsKey = import.meta.env.VITE_WEB3FORMS_KEY ? import.meta.env.VITE_WEB3FORMS_KEY.trim() : '';
+
+    // If neither form service is configured, do NOT submit anywhere —
+    // point the visitor at Harsh's email instead.
+    if (!web3formsKey && !rawFormspree) {
+      setStatus('error');
+      setFeedback('Contact form is not connected yet — please email directly at hp238413@gmail.com.');
+      return;
+    }
 
     setStatus('submitting');
     setFeedback('');
@@ -33,7 +44,7 @@ export default function Contact() {
         // Submit via Web3Forms if explicitly configured
         formData.append('access_key', web3formsKey);
         formData.append('subject', `New Portfolio Inquiry from ${formData.get('name') || 'Visitor'}`);
-        formData.append('from_name', 'Aadarsh Portfolio Contact Form');
+        formData.append('from_name', 'Harsh Portfolio Contact Form');
 
         const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
@@ -53,7 +64,7 @@ export default function Contact() {
           throw new Error(data.message || 'Failed to send message. Please try again.');
         }
       } else {
-        // Default & Primary: Submit via Formspree (xvkojkrj)
+        // Submit via Formspree (Harsh's own form ID, from VITE_FORMSPREE_ID)
         const payload = {
           name: formData.get('name'),
           email: formData.get('email'),
@@ -87,7 +98,7 @@ export default function Contact() {
     } catch (err) {
       console.error("Submission error:", err);
       setStatus('error');
-      setFeedback(err.message || "An error occurred while sending your message. Please email directly at aadarshrai1801@gmail.com.");
+      setFeedback(err.message || "An error occurred while sending your message. Please email directly at hp238413@gmail.com.");
       setTimeout(() => {
         setStatus('idle');
       }, 7000);
@@ -154,7 +165,7 @@ export default function Contact() {
                 <div className="form-col">
                   <h5>05</h5>
                   <label className="label" htmlFor="form-message">Your message</label>
-                  <textarea className="field" id="form-message" name="message" rows="8" required placeholder="Hello Aadarsh, can you help me with ... *"></textarea>
+                  <textarea className="field" id="form-message" name="message" rows="8" required placeholder="Hello Harsh, can you help me with ... *"></textarea>
                 </div>
                 <div className="btn-contact-send">
                   <div className="btn btn-round" data-scroll data-scroll-speed="2">
@@ -205,36 +216,36 @@ export default function Contact() {
               <h5>Contact Details</h5>
               <ul className="links-wrap">
                 <li className="btn btn-link btn-link-external">
-                  <a href="mailto:aadarshrai1801@gmail.com" className="btn-click magnetic" data-strength="20" data-strength-text="10">
+                  <a href="mailto:hp238413@gmail.com" className="btn-click magnetic" data-strength="20" data-strength-text="10">
                     <span className="btn-text">
-                      <span className="btn-text-inner">aadarshrai1801@gmail.com</span>
+                      <span className="btn-text-inner">hp238413@gmail.com</span>
                     </span>
                   </a>
                 </li>
                 <li className="btn btn-link btn-link-external">
-                  <a href="tel:+918434501384" className="btn-click magnetic" data-strength="20" data-strength-text="10">
+                  <a href="tel:+919142867164" className="btn-click magnetic" data-strength="20" data-strength-text="10">
                     <span className="btn-text">
-                      <span className="btn-text-inner">+91 8434501384</span>
+                      <span className="btn-text-inner">+91 9142867164</span>
                     </span>
                   </a>
                 </li>
               </ul>
               <h5>Business Details</h5>
               <ul className="links-wrap">
-                <li><p>Aadarsh Rai</p></li>
-                <li><p>Location: Dubai, UAE</p></li>
+                <li><p>Harsh Pathak</p></li>
+                <li><p>Location: New Delhi, India</p></li>
               </ul>
               <h5>Socials</h5>
               <ul className="links-wrap">
                 <li className="btn btn-link btn-link-external">
-                  <a href="https://www.linkedin.com/in/aadarshrai1801/" target="_blank" rel="noopener noreferrer" className="btn-click magnetic" data-strength="20" data-strength-text="10">
+                  <a href="https://www.linkedin.com/in/harsh-pathak-6a78a4320/" target="_blank" rel="noopener noreferrer" className="btn-click magnetic" data-strength="20" data-strength-text="10">
                     <span className="btn-text">
                       <span className="btn-text-inner">LinkedIn</span>
                     </span>
                   </a>
                 </li>
                 <li className="btn btn-link btn-link-external">
-                  <a href="https://github.com/Aadarshrai1801" target="_blank" rel="noopener noreferrer" className="btn-click magnetic" data-strength="20" data-strength-text="10">
+                  <a href="https://github.com/Harsh10172005" target="_blank" rel="noopener noreferrer" className="btn-click magnetic" data-strength="20" data-strength-text="10">
                     <span className="btn-text">
                       <span className="btn-text-inner">GitHub</span>
                     </span>
@@ -269,7 +280,7 @@ export default function Contact() {
               </div>
               <div className="time">
                 <h5>Local time</h5>
-                <p><span id="timeSpan">--:-- GST</span></p>
+                <p><span id="timeSpan">--:-- IST</span></p>
               </div>
             </div>
             <div className="flex-col">
@@ -277,14 +288,14 @@ export default function Contact() {
                 <h5>Socials</h5>
                 <ul>
                   <li className="btn btn-link btn-link-external">
-                    <a href="https://www.linkedin.com/in/aadarshrai1801/" target="_blank" rel="noopener noreferrer" className="btn-click magnetic" data-strength="20" data-strength-text="10">
+                    <a href="https://www.linkedin.com/in/harsh-pathak-6a78a4320/" target="_blank" rel="noopener noreferrer" className="btn-click magnetic" data-strength="20" data-strength-text="10">
                       <span className="btn-text">
                         <span className="btn-text-inner">LinkedIn</span>
                       </span>
                     </a>
                   </li>
                   <li className="btn btn-link btn-link-external">
-                    <a href="https://github.com/Aadarshrai1801" target="_blank" rel="noopener noreferrer" className="btn-click magnetic" data-strength="20" data-strength-text="10">
+                    <a href="https://github.com/Harsh10172005" target="_blank" rel="noopener noreferrer" className="btn-click magnetic" data-strength="20" data-strength-text="10">
                       <span className="btn-text">
                         <span className="btn-text-inner">GitHub</span>
                       </span>

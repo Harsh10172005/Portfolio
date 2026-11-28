@@ -37,7 +37,7 @@ export default function Home() {
               <div
                 className="overlay overlay-image"
                 style={{
-                  backgroundImage: 'url(/assets/hero-cutout.png)',
+                  backgroundImage: 'url(/assets/hero-placeholder.svg)',
                   backgroundPosition: '55% bottom',
                   backgroundRepeat: 'no-repeat',
                   backgroundSize: 'cover'
@@ -46,7 +46,7 @@ export default function Home() {
             </div>
             <div className="overlay get-height">
               <div className="hanger">
-                <p><span>Located </span><span>in </span><span>Dubai, UAE</span></p>
+                <p><span>Located </span><span>in </span><span>New Delhi, India</span></p>
                 <svg width="300px" height="121px" viewBox="0 0 300 121" version="1.1" xmlns="http://www.w3.org/2000/svg">
                   <title>Combined Shape</title>
                   <g stroke="none" strokeWidth="1" fill="none" fillRule="evenodd">
@@ -100,10 +100,10 @@ export default function Home() {
             <div className="big-name">
               <div className="name-h1">
                 <div className="name-wrap">
-                  <h1 className="no-select">Aadarsh Rai<span className="spacer">—</span></h1>
+                  <h1 className="no-select">Harsh Pathak<span className="spacer">—</span></h1>
                 </div>
                 <div className="name-wrap">
-                  <h1 className="no-select">Aadarsh Rai<span className="spacer">—</span></h1>
+                  <h1 className="no-select">Harsh Pathak<span className="spacer">—</span></h1>
                 </div>
               </div>
             </div>
@@ -144,6 +144,43 @@ export default function Home() {
                     </a>
                   </div>
                 </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        
+        <section className="section about-services" id="skills">
+          <div className="container">
+            <div className="row">
+              <div className="flex-col">
+                <h2 className="reveal">Skills <span className="animate-dot">.</span><span className="animate-dot">.</span><span className="animate-dot">.</span></h2>
+              </div>
+            </div>
+            <div className="row">
+              <div className="flex-col reveal">
+                <h5>01</h5>
+                <div className="stripe"></div>
+                <h4>Languages</h4>
+                <p>Python, C++, SQL, JavaScript, TypeScript, HTML5, CSS3</p>
+              </div>
+              <div className="flex-col reveal">
+                <h5>02</h5>
+                <div className="stripe"></div>
+                <h4>Frontend</h4>
+                <p>React.js, Next.js, Tailwind CSS, responsive interfaces with live previews and clean, simple user flows.</p>
+              </div>
+              <div className="flex-col reveal">
+                <h5>03</h5>
+                <div className="stripe"></div>
+                <h4>Backend &amp; AI</h4>
+                <p>Node.js, Express, FastAPI, REST APIs, PyTorch, TensorFlow, CNNs, Vision Transformers, RAG, LangChain, Gemini API</p>
+              </div>
+              <div className="flex-col reveal">
+                <h5>04</h5>
+                <div className="stripe"></div>
+                <h4>Tools &amp; Platforms</h4>
+                <p>Git, GitHub, Docker, Vercel, Render, Firebase, PostgreSQL, Postman, VS Code</p>
               </div>
             </div>
           </div>
@@ -231,7 +268,7 @@ export default function Home() {
                   <div className="btn-fill"></div>
                   <span className="btn-text">
                     <span className="btn-text-inner change">
-                      More work<div className="count-nr">4</div>
+                      More work<div className="count-nr">3</div>
                     </span>
                   </span>
                 </a>

@@ -231,7 +231,7 @@ export default function Work() {
             <div className="grid-after-btn">
               <div className="btn btn-normal btn-dark">
                 <a
-                  href="https://github.com/Aadarshrai1801?tab=repositories"
+                  href="https://github.com/Harsh10172005?tab=repositories"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-click magnetic"

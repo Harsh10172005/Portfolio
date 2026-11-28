@@ -54,7 +54,7 @@ export default function DrawerMenu({ onClose }) {
                   className="btn-click magnetic"
                 >
                   <span className="btn-text">
-                    <span className="btn-text-inner">Work</span>
+                    <span className="btn-text-inner">Projects</span>
                   </span>
                 </a>
               </li>
@@ -95,7 +95,7 @@ export default function DrawerMenu({ onClose }) {
               <ul>
                 <li className="btn btn-link btn-link-external">
                   <a
-                    href="https://www.linkedin.com/in/aadarshrai1801/"
+                    href="https://www.linkedin.com/in/harsh-pathak-6a78a4320/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn-click magnetic"
@@ -107,7 +107,7 @@ export default function DrawerMenu({ onClose }) {
                 </li>
                 <li className="btn btn-link btn-link-external">
                   <a
-                    href="https://github.com/Aadarshrai1801"
+                    href="https://github.com/Harsh10172005"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn-click magnetic"
@@ -119,7 +119,7 @@ export default function DrawerMenu({ onClose }) {
                 </li>
                 <li className="btn btn-link btn-link-external">
                   <a
-                    href="mailto:aadarshrai1801@gmail.com"
+                    href="mailto:hp238413@gmail.com"
                     className="btn-click magnetic"
                   >
                     <span className="btn-text">
