@@ -72,7 +72,7 @@ export default function Navbar({ onToggleMenu }) {
             </a>
           </li>
           <li className="btn btn-link">
-            <a href="/Harsh_Pathak_Resume.pdf" target="_blank" rel="noopener noreferrer" className="btn-click magnetic" data-strength="20" data-strength-text="10">
+            <a href="https://drive.google.com/file/d/1kQE8XEfgodbVWlFbqRDXLhWFIMoM5Gws/view?usp=drive_link" target="_blank" rel="noopener noreferrer" className="btn-click magnetic" data-strength="20" data-strength-text="10">
               <span className="btn-text"><span className="btn-text-inner">Resume</span></span>
             </a>
           </li>
