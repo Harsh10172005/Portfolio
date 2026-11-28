@@ -80,6 +80,14 @@ export default function Footer() {
                     </span>
                   </a>
                 </div>
+                <div className="btn btn-normal">
+                  <a href="https://wa.me/919142867164" target="_blank" rel="noopener noreferrer" className="btn-click magnetic btn-whatsapp" data-strength="25" data-strength-text="15">
+                    <div className="btn-fill"></div>
+                    <span className="btn-text">
+                      <span className="btn-text-inner change">WhatsApp</span>
+                    </span>
+                  </a>
+                </div>
               </div>
             </div>
           </div>

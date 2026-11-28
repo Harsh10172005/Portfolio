@@ -1871,8 +1871,8 @@ input[type=radio] {
    position: relative;
    display: inline-flex;
    border-radius: 50%;
-   background: url(/assets/hero-cutout.png) 50% 24% no-repeat;
-   background-size: 225%;
+   background: url(/assets/hero-cutout.png) 50% 22% no-repeat;
+   background-size: 188%;
    background-color: #2b2e33;
    width: clamp(4.5em, 6.5vw, 8em);
    height: clamp(4.5em, 6.5vw, 8em);
@@ -2525,6 +2525,16 @@ main.scrolled .nav-bar .links-wrap {
    right: 0;
    bottom: calc(var(--gap-padding) * 1.5);
    will-change: transform;
+}
+
+/* WhatsApp pill in the footer: permanently filled WhatsApp green with
+   white text, matching the reference screenshot Harsh sent (mukeshdevx). */
+.btn-whatsapp .btn-fill {
+   background: #57CE68;
+   transform: translate3d(0, 0, 0);
+}
+.btn-whatsapp .btn-text-inner {
+   color: #FFFFFF;
 }
 
 .footer .profile-picture {
@@ -6703,46 +6713,41 @@ html.js .work-tiles ul li.visible:nth-child(4) { animation-delay: .24s; }
 
 /* ------------------------- Harsh fixes (2026-11-28) ------------------------- */
 
-/* Skills: dark stacked bars modelled on the reference video Harsh sent
-   (mukeshdevx.vercel.app). Each bar rises in on scroll with a stagger;
-   inside it, the title glides up, the pill tags fade in one layer later,
-   and the preview illustration slides in from the right. */
+/* Skills: dark pill bars modelled on the reference video Harsh sent
+   (mukeshdevx.vercel.app), on a plain white section like the rest of the
+   site. Bars glide in when scrolled into view AND glide back out when
+   scrolled away (a toggling observer in Home.jsx adds/removes .in-view,
+   and these transitions run in both directions). Skill tags glow blue
+   on hover, like the hovered tag in Harsh's screenshot. */
+#skills {
+   background-color: #FFFFFF;
+}
 .skills-stack {
    display: flex;
    flex-direction: column;
-   gap: 1.1em;
-   margin-top: 0.5em;
-}
-html.js .skills-stack .skill-bar.reveal {
-   opacity: 0;
-}
-html.js .skills-stack .skill-bar.reveal.in-view {
-   animation: skill-bar-in 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-@keyframes skill-bar-in {
-   from {
-      opacity: 0;
-      transform: translateY(58px) scale(0.985);
-   }
-   to {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-   }
+   gap: 0.85em;
+   margin-top: 0.4em;
 }
 .skill-bar {
    background: #101114;
    color: #EDEEF0;
-   border-radius: 26px;
-   padding: 1.5em 1.7em;
+   border-radius: 999px;
+   padding: 1.15em 2.5em;
    display: flex;
    align-items: stretch;
-   gap: 2em;
-   box-shadow: 0 18px 38px rgba(16, 17, 20, 0.20);
-   transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.55s ease;
+   gap: 1.8em;
+   box-shadow: 0 14px 30px rgba(16, 17, 20, 0.16);
+   opacity: 0;
+   transform: translateY(52px) scale(0.985);
+   transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease;
+}
+.skill-bar.in-view {
+   opacity: 1;
+   transform: translateY(0) scale(1);
+   transition-delay: var(--d, 0s), var(--d, 0s), 0s;
 }
 .skill-bar:hover {
-   transform: translateY(-5px);
-   box-shadow: 0 26px 48px rgba(16, 17, 20, 0.28);
+   box-shadow: 0 0 0 2px rgba(69, 92, 233, 0.85), 0 22px 44px rgba(16, 17, 20, 0.28);
 }
 .skill-bar-main {
    flex: 1 1 auto;
@@ -6756,9 +6761,11 @@ html.js .skills-stack .skill-bar.reveal.in-view {
    align-items: center;
    gap: 0.9em;
    color: #9BA1A8;
+   opacity: 0;
+   transition: opacity 0.6s ease 0.08s;
 }
 .skill-num {
-   font-size: 0.95em;
+   font-size: 0.88em;
    letter-spacing: 0.18em;
 }
 .skill-arrow {
@@ -6768,21 +6775,26 @@ html.js .skills-stack .skill-bar.reveal.in-view {
    transform: translateX(7px);
 }
 .skill-title {
-   margin: 0.28em 0 0;
-   font-size: clamp(1.85em, 4.4vw, 3.3em);
-   line-height: 1.04;
+   margin: 0.24em 0 0;
+   font-size: clamp(1.45em, 3.2vw, 2.35em);
+   line-height: 1.05;
    font-weight: 700;
    letter-spacing: 0.005em;
    text-transform: uppercase;
    color: #FFFFFF;
+   opacity: 0;
+   transform: translateY(16px);
+   transition: opacity 0.7s ease 0.16s, transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.16s;
 }
 .skill-tags {
    list-style: none;
-   margin: 1.05em 0 0;
+   margin: 0.85em 0 0;
    padding: 0;
    display: flex;
    flex-wrap: wrap;
-   gap: 0.5em;
+   gap: 0.45em;
+   opacity: 0;
+   transition: opacity 0.7s ease 0.34s;
 }
 .skill-tags li {
    display: inline-flex;
@@ -6790,12 +6802,13 @@ html.js .skills-stack .skill-bar.reveal.in-view {
    gap: 0.5em;
    border: 1px solid rgba(255, 255, 255, 0.22);
    border-radius: 999px;
-   padding: 0.4em 0.85em;
-   font-size: 0.8em;
+   padding: 0.36em 0.8em;
+   font-size: 0.76em;
    letter-spacing: 0.07em;
    text-transform: uppercase;
    color: #C9CDD2;
    white-space: nowrap;
+   transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
 }
 .skill-tags li::before {
    content: "";
@@ -6803,12 +6816,26 @@ html.js .skills-stack .skill-bar.reveal.in-view {
    height: 5px;
    border-radius: 50%;
    background: #7C8590;
+   transition: background-color 0.35s ease;
+}
+.skill-tags li:hover {
+   background: #455CE9;
+   border-color: #455CE9;
+   color: #FFFFFF;
+   transform: translateY(-2px);
+   box-shadow: 0 0 22px rgba(69, 92, 233, 0.65), 0 8px 20px rgba(69, 92, 233, 0.35);
+}
+.skill-tags li:hover::before {
+   background: #FFFFFF;
 }
 .skill-bar-media {
-   flex: 0 0 33%;
-   border-radius: 18px;
+   flex: 0 0 29%;
+   border-radius: 999px;
    overflow: hidden;
-   min-height: 150px;
+   min-height: 118px;
+   opacity: 0;
+   transform: translateX(30px);
+   transition: opacity 0.8s ease 0.24s, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.24s;
 }
 .skill-bar-media img {
    display: block;
@@ -6820,59 +6847,39 @@ html.js .skills-stack .skill-bar.reveal.in-view {
 .skill-bar:hover .skill-bar-media img {
    transform: scale(1.05);
 }
-/* Inner layers animate after the bar itself lands */
-.skill-bar .skill-bar-top,
-.skill-bar .skill-title,
-.skill-bar .skill-tags,
-.skill-bar .skill-bar-media {
-   opacity: 0;
-}
-.skill-bar.in-view .skill-bar-top {
-   animation: skill-layer-in 0.7s ease 0.15s forwards;
-}
-.skill-bar.in-view .skill-title {
-   animation: skill-layer-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
-}
-.skill-bar.in-view .skill-tags {
-   animation: skill-layer-in 0.8s ease 0.45s forwards;
-}
+.skill-bar.in-view .skill-bar-top,
+.skill-bar.in-view .skill-title,
+.skill-bar.in-view .skill-tags,
 .skill-bar.in-view .skill-bar-media {
-   animation: skill-media-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+   opacity: 1;
 }
-@keyframes skill-layer-in {
-   from { opacity: 0; }
-   to { opacity: 1; }
-}
-@keyframes skill-layer-up {
-   from {
-      opacity: 0;
-      transform: translateY(18px);
-   }
-   to {
-      opacity: 1;
-      transform: translateY(0);
-   }
-}
-@keyframes skill-media-in {
-   from {
-      opacity: 0;
-      transform: translateX(34px);
-   }
-   to {
-      opacity: 1;
-      transform: translateX(0);
-   }
+.skill-bar.in-view .skill-title,
+.skill-bar.in-view .skill-bar-media {
+   transform: translate(0, 0);
 }
 @media screen and (max-width: 860px) {
    .skill-bar {
       flex-direction: column;
-      gap: 1.2em;
-      padding: 1.3em 1.25em;
+      gap: 1.1em;
+      padding: 1.5em 1.4em;
+      border-radius: 38px;
    }
    .skill-bar-media {
       flex: none;
-      height: 170px;
+      height: 160px;
       min-height: 0;
+      border-radius: 26px;
+   }
+}
+@media (prefers-reduced-motion: reduce) {
+   .skill-bar,
+   .skill-bar .skill-bar-top,
+   .skill-bar .skill-title,
+   .skill-bar .skill-tags,
+   .skill-bar .skill-bar-media {
+      transition: none;
+      opacity: 1;
+      transform: none;
    }
 }
 

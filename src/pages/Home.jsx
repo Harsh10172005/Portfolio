@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useTransition } from '../context/TransitionContext';
 import { PROJECTS } from '../data/projects';
 
@@ -35,6 +35,28 @@ const SKILLS = [
 export default function Home() {
   const { navigateTo } = useTransition();
 
+  // Skills bars animate BOTH ways: they glide in when scrolled into view
+  // and glide back out when scrolled away (up or down), per Harsh's ask.
+  // The site's generic reveal only fires once, so the bars get their own
+  // toggling observer.
+  useEffect(() => {
+    const bars = document.querySelectorAll('.skill-bar');
+    if (!('IntersectionObserver' in window)) {
+      bars.forEach((b) => b.classList.add('in-view'));
+      return undefined;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle('in-view', entry.isIntersecting);
+        });
+      },
+      { threshold: 0.18 }
+    );
+    bars.forEach((b) => io.observe(b));
+    return () => io.disconnect();
+  }, []);
+
   return (
     <>
       <div className="mouse-pos-list-image no-select">
@@ -70,7 +92,7 @@ export default function Home() {
                   backgroundImage: 'url(/assets/hero-cutout.png)',
                   backgroundPosition: '50% bottom',
                   backgroundRepeat: 'no-repeat',
-                  backgroundSize: 'auto 95%'
+                  backgroundSize: 'auto 106%'
                 }}
               ></div>
             </div>
@@ -190,9 +212,9 @@ export default function Home() {
             <div className="skills-stack">
               {SKILLS.map((s, i) => (
                 <article
-                  className="skill-bar reveal"
+                  className="skill-bar"
                   key={s.num}
-                  style={{ animationDelay: `${i * 0.12}s` }}
+                  style={{ '--d': `${i * 0.09}s` }}
                 >
                   <div className="skill-bar-main">
                     <div className="skill-bar-top">
