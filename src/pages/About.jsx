@@ -66,7 +66,7 @@ export default function About() {
                 <div
                   className="overlay overlay-image"
                   style={{
-                    backgroundImage: 'url(/assets/avatar-placeholder.svg)',
+                    backgroundImage: 'url(/assets/about-portrait.jpg)',
                     backgroundPosition: 'center center',
                     backgroundRepeat: 'no-repeat',
                     backgroundSize: 'cover'
@@ -117,7 +117,7 @@ export default function About() {
                 <div
                   className="overlay overlay-image"
                   style={{
-                    backgroundImage: 'url(/assets/avatar-placeholder.svg)',
+                    backgroundImage: 'url(/assets/avatar.jpg)',
                     backgroundPosition: 'center center',
                     backgroundRepeat: 'no-repeat',
                     backgroundSize: 'cover'

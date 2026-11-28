@@ -37,7 +37,7 @@ export default function Home() {
               <div
                 className="overlay overlay-image"
                 style={{
-                  backgroundImage: 'url(/assets/hero-placeholder.svg)',
+                  backgroundImage: 'url(/assets/hero-cutout.png)',
                   backgroundPosition: '55% bottom',
                   backgroundRepeat: 'no-repeat',
                   backgroundSize: 'cover'
