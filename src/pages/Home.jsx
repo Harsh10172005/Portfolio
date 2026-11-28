@@ -214,7 +214,7 @@ export default function Home() {
                 <article
                   className="skill-bar"
                   key={s.num}
-                  style={{ '--d': `${i * 0.09}s` }}
+                  style={{ '--d': `${i * 0.09}s`, '--sx': i % 2 === 0 ? '110px' : '-110px' }}
                 >
                   <div className="skill-bar-main">
                     <div className="skill-bar-top">
@@ -241,9 +241,9 @@ export default function Home() {
 
         <section className="section work-grid large-work-grid" id="work">
           <div className="container">
-            <div className="grid-sub-title reveal">
+            <div className="row">
               <div className="flex-col">
-                <h5>Recent work</h5>
+                <h2 className="reveal">Recent Work <span className="animate-dot">.</span><span className="animate-dot">.</span><span className="animate-dot">.</span></h2>
               </div>
             </div>
             <ul className="work-items mouse-pos-list-image-wrap">
