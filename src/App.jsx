@@ -6,6 +6,7 @@ import Navbar from './components/Navbar';
 import DrawerMenu from './components/DrawerMenu';
 import PageLoader from './components/PageLoader';
 import Footer from './components/Footer';
+import CursorTrail from './components/CursorTrail';
 
 // Pages
 import Home from './pages/Home';
@@ -46,6 +47,9 @@ export default function App() {
   return (
     <>
       <div className="no-scroll-overlay"></div>
+
+      {/* Cursor trail line that follows the mouse and fades away */}
+      <CursorTrail />
 
       {/* Page Curtain Transition & Welcome Loader */}
       <PageLoader />
