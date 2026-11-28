@@ -33,7 +33,7 @@ export default function CursorTrail() {
     resize();
     window.addEventListener('resize', resize);
 
-    const N = 18; // chain length
+    const N = 26; // chain length (longer tail, per Harsh's feedback)
     const pts = [];
     let mouseX = -100;
     let mouseY = -100;
@@ -57,8 +57,8 @@ export default function CursorTrail() {
         pts[0].x += (mouseX - pts[0].x) * 0.5;
         pts[0].y += (mouseY - pts[0].y) * 0.5;
         for (let i = 1; i < N; i++) {
-          pts[i].x += (pts[i - 1].x - pts[i].x) * 0.42;
-          pts[i].y += (pts[i - 1].y - pts[i].y) * 0.42;
+          pts[i].x += (pts[i - 1].x - pts[i].x) * 0.38;
+          pts[i].y += (pts[i - 1].y - pts[i].y) * 0.38;
         }
         // Draw tail-to-head in short smooth pieces, tapering to a hairline.
         ctx.lineCap = 'round';
@@ -73,8 +73,8 @@ export default function CursorTrail() {
           ctx.moveTo(p0.x, p0.y);
           ctx.quadraticCurveTo(p0.x, p0.y, mx, my);
           ctx.lineTo(p1.x, p1.y);
-          ctx.strokeStyle = 'rgba(255,255,255,' + (0.12 + t * 0.55).toFixed(3) + ')';
-          ctx.lineWidth = 0.2 + t * 1.15;
+          ctx.strokeStyle = 'rgba(255,255,255,' + (0.14 + t * 0.62).toFixed(3) + ')';
+          ctx.lineWidth = 0.3 + t * 2.1;
           ctx.stroke();
         }
       }

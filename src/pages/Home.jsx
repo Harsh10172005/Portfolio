@@ -2,6 +2,36 @@ import React from 'react';
 import { useTransition } from '../context/TransitionContext';
 import { PROJECTS } from '../data/projects';
 
+// Skills section: dark stacked bars modelled on the reference video Harsh
+// sent (mukeshdevx.vercel.app) — number + arrow, big uppercase title, pill
+// tags, and a preview illustration on the right of each bar.
+const SKILLS = [
+  {
+    num: '01',
+    title: 'Languages',
+    tags: ['Python', 'C++', 'SQL', 'JavaScript', 'TypeScript'],
+    img: '/assets/skill-languages.svg'
+  },
+  {
+    num: '02',
+    title: 'Frontend',
+    tags: ['React.js', 'Next.js', 'Tailwind CSS', 'Responsive Design'],
+    img: '/assets/skill-frontend.svg'
+  },
+  {
+    num: '03',
+    title: 'Backend & AI',
+    tags: ['Node.js', 'Express', 'FastAPI', 'REST APIs', 'PyTorch', 'LangChain', 'Gemini API'],
+    img: '/assets/skill-backend.svg'
+  },
+  {
+    num: '04',
+    title: 'Tools & Platforms',
+    tags: ['Git', 'GitHub', 'Docker', 'Vercel', 'Render', 'PostgreSQL'],
+    img: '/assets/skill-tools.svg'
+  }
+];
+
 export default function Home() {
   const { navigateTo } = useTransition();
 
@@ -40,7 +70,7 @@ export default function Home() {
                   backgroundImage: 'url(/assets/hero-cutout.png)',
                   backgroundPosition: '50% bottom',
                   backgroundRepeat: 'no-repeat',
-                  backgroundSize: 'auto 82%'
+                  backgroundSize: 'auto 95%'
                 }}
               ></div>
             </div>
@@ -157,31 +187,32 @@ export default function Home() {
                 <h2 className="reveal">Skills <span className="animate-dot">.</span><span className="animate-dot">.</span><span className="animate-dot">.</span></h2>
               </div>
             </div>
-            <div className="row skills-grid">
-              <div className="flex-col reveal skill-card" style={{ animationDelay: '0s' }}>
-                <h5>01</h5>
-                <div className="stripe"></div>
-                <h4>Languages</h4>
-                <p>Python, C++, SQL, JavaScript, TypeScript, HTML5, CSS3</p>
-              </div>
-              <div className="flex-col reveal skill-card" style={{ animationDelay: '0.15s' }}>
-                <h5>02</h5>
-                <div className="stripe"></div>
-                <h4>Frontend</h4>
-                <p>React.js, Next.js, Tailwind CSS, responsive interfaces with live previews and clean, simple user flows.</p>
-              </div>
-              <div className="flex-col reveal skill-card" style={{ animationDelay: '0.3s' }}>
-                <h5>03</h5>
-                <div className="stripe"></div>
-                <h4>Backend &amp; AI</h4>
-                <p>Node.js, Express, FastAPI, REST APIs, PyTorch, TensorFlow, CNNs, Vision Transformers, RAG, LangChain, Gemini API</p>
-              </div>
-              <div className="flex-col reveal skill-card" style={{ animationDelay: '0.45s' }}>
-                <h5>04</h5>
-                <div className="stripe"></div>
-                <h4>Tools &amp; Platforms</h4>
-                <p>Git, GitHub, Docker, Vercel, Render, Firebase, PostgreSQL, Postman, VS Code</p>
-              </div>
+            <div className="skills-stack">
+              {SKILLS.map((s, i) => (
+                <article
+                  className="skill-bar reveal"
+                  key={s.num}
+                  style={{ animationDelay: `${i * 0.12}s` }}
+                >
+                  <div className="skill-bar-main">
+                    <div className="skill-bar-top">
+                      <span className="skill-num">{s.num}</span>
+                      <svg className="skill-arrow" width="34" height="12" viewBox="0 0 34 12" fill="none" aria-hidden="true">
+                        <path d="M0 6 H31 M26 1.5 L31.5 6 L26 10.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </div>
+                    <h3 className="skill-title">{s.title}</h3>
+                    <ul className="skill-tags">
+                      {s.tags.map((t) => (
+                        <li key={t}>{t}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="skill-bar-media">
+                    <img src={s.img} alt="" loading="lazy" />
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>

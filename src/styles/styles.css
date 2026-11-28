@@ -6703,47 +6703,177 @@ html.js .work-tiles ul li.visible:nth-child(4) { animation-delay: .24s; }
 
 /* ------------------------- Harsh fixes (2026-11-28) ------------------------- */
 
-/* Skills: four even columns, smooth staggered glide-in (via .reveal delays
-   set in Home.jsx), number + title lift on hover */
-.skills-grid {
-   display: grid !important;
-   grid-template-columns: repeat(4, 1fr);
-   gap: 2.5em;
+/* Skills: dark stacked bars modelled on the reference video Harsh sent
+   (mukeshdevx.vercel.app). Each bar rises in on scroll with a stagger;
+   inside it, the title glides up, the pill tags fade in one layer later,
+   and the preview illustration slides in from the right. */
+.skills-stack {
+   display: flex;
+   flex-direction: column;
+   gap: 1.1em;
+   margin-top: 0.5em;
 }
-.skills-grid .skill-card {
-   width: auto !important;
-   padding-left: 0 !important;
-   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+html.js .skills-stack .skill-bar.reveal {
+   opacity: 0;
 }
-.skills-grid .skill-card h4 {
-   white-space: normal;
+html.js .skills-stack .skill-bar.reveal.in-view {
+   animation: skill-bar-in 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
-.skills-grid .skill-card h5 {
-   font-size: 1.05em;
-   letter-spacing: 0.08em;
-   opacity: 0.55;
-   transition: opacity 0.4s ease, color 0.4s ease;
+@keyframes skill-bar-in {
+   from {
+      opacity: 0;
+      transform: translateY(58px) scale(0.985);
+   }
+   to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+   }
 }
-.skills-grid .skill-card .stripe {
-   transform-origin: left center;
-   transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s ease;
+.skill-bar {
+   background: #101114;
+   color: #EDEEF0;
+   border-radius: 26px;
+   padding: 1.5em 1.7em;
+   display: flex;
+   align-items: stretch;
+   gap: 2em;
+   box-shadow: 0 18px 38px rgba(16, 17, 20, 0.20);
+   transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.55s ease;
 }
-.skills-grid .skill-card:hover {
-   transform: translateY(-0.45em);
+.skill-bar:hover {
+   transform: translateY(-5px);
+   box-shadow: 0 26px 48px rgba(16, 17, 20, 0.28);
 }
-.skills-grid .skill-card:hover h5 {
-   opacity: 1;
-   color: #455CE9;
+.skill-bar-main {
+   flex: 1 1 auto;
+   min-width: 0;
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
 }
-.skills-grid .skill-card:hover .stripe {
-   transform: scaleX(1.06);
-   background-color: #455CE9;
+.skill-bar-top {
+   display: flex;
+   align-items: center;
+   gap: 0.9em;
+   color: #9BA1A8;
 }
-@media screen and (max-width: 1024px) {
-   .skills-grid { grid-template-columns: repeat(2, 1fr); }
+.skill-num {
+   font-size: 0.95em;
+   letter-spacing: 0.18em;
 }
-@media screen and (max-width: 560px) {
-   .skills-grid { grid-template-columns: 1fr; }
+.skill-arrow {
+   transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.skill-bar:hover .skill-arrow {
+   transform: translateX(7px);
+}
+.skill-title {
+   margin: 0.28em 0 0;
+   font-size: clamp(1.85em, 4.4vw, 3.3em);
+   line-height: 1.04;
+   font-weight: 700;
+   letter-spacing: 0.005em;
+   text-transform: uppercase;
+   color: #FFFFFF;
+}
+.skill-tags {
+   list-style: none;
+   margin: 1.05em 0 0;
+   padding: 0;
+   display: flex;
+   flex-wrap: wrap;
+   gap: 0.5em;
+}
+.skill-tags li {
+   display: inline-flex;
+   align-items: center;
+   gap: 0.5em;
+   border: 1px solid rgba(255, 255, 255, 0.22);
+   border-radius: 999px;
+   padding: 0.4em 0.85em;
+   font-size: 0.8em;
+   letter-spacing: 0.07em;
+   text-transform: uppercase;
+   color: #C9CDD2;
+   white-space: nowrap;
+}
+.skill-tags li::before {
+   content: "";
+   width: 5px;
+   height: 5px;
+   border-radius: 50%;
+   background: #7C8590;
+}
+.skill-bar-media {
+   flex: 0 0 33%;
+   border-radius: 18px;
+   overflow: hidden;
+   min-height: 150px;
+}
+.skill-bar-media img {
+   display: block;
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+   transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.skill-bar:hover .skill-bar-media img {
+   transform: scale(1.05);
+}
+/* Inner layers animate after the bar itself lands */
+.skill-bar .skill-bar-top,
+.skill-bar .skill-title,
+.skill-bar .skill-tags,
+.skill-bar .skill-bar-media {
+   opacity: 0;
+}
+.skill-bar.in-view .skill-bar-top {
+   animation: skill-layer-in 0.7s ease 0.15s forwards;
+}
+.skill-bar.in-view .skill-title {
+   animation: skill-layer-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
+}
+.skill-bar.in-view .skill-tags {
+   animation: skill-layer-in 0.8s ease 0.45s forwards;
+}
+.skill-bar.in-view .skill-bar-media {
+   animation: skill-media-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+}
+@keyframes skill-layer-in {
+   from { opacity: 0; }
+   to { opacity: 1; }
+}
+@keyframes skill-layer-up {
+   from {
+      opacity: 0;
+      transform: translateY(18px);
+   }
+   to {
+      opacity: 1;
+      transform: translateY(0);
+   }
+}
+@keyframes skill-media-in {
+   from {
+      opacity: 0;
+      transform: translateX(34px);
+   }
+   to {
+      opacity: 1;
+      transform: translateX(0);
+   }
+}
+@media screen and (max-width: 860px) {
+   .skill-bar {
+      flex-direction: column;
+      gap: 1.2em;
+      padding: 1.3em 1.25em;
+   }
+   .skill-bar-media {
+      flex: none;
+      height: 170px;
+      min-height: 0;
+   }
 }
 
 /* Project names in list rows: centered, never clipped */
